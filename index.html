@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>自己紹介</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
     <header>
@@ -17,7 +19,7 @@
         </nav>
     </header>
 
-<main>
+    <main>
         <p class="catchcopy">無冠の帝王</p>
 
         <img src="img/ネイマール.jpg" alt="ネイマール">
@@ -80,14 +82,14 @@
             <dl>
                 <dt><label for="visitor-name">お名前</label></dt>
                 <dd><input type="text" id="visitor-name" name="visitor-name" required placeholder="ねこ太郎"></dd>
-                
+
                 <dt>いちばんよかったところ</dt>
                 <dd>
                     <label><input type="radio" name="best" value="photo">写真</label>
                     <label><input type="radio" name="best" value="list">好きなもの</label>
                     <label><input type="radio" name="best" value="table">表</label>
                 </dd>
-                
+
                 <dt><label for="comment">感想</label></dt>
                 <dd><textarea id="comment" name="comment" rows="4"></textarea></dd>
             </dl>
@@ -96,10 +98,20 @@
 
             <button type="submit">送信する</button>
         </form>
+
+        <h2 id="ask">質問コーナー</h2>
+        <p>名前を入れて、ボタンを押してください。</p>
+        <input type="text" id="guest-name">
+        <button onclick="greet()">あいさつする</button>
+        <p>質問を入れて、ボタンを押してください。</p>
+        <input type="text" id="question">
+        <button onclick="answer()">質問する</button>
+        <p id="reply"></p>
     </main>
 
     <footer>© 2026 ネイマールjr</footer>
 
-     <script src="js/main.js"></script>
+    <script src="js/main.js"></script>
 </body>
+
 </html>
