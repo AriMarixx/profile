@@ -24,12 +24,8 @@
 
         <img src="img/ネイマール.jpg" alt="ネイマール">
 
-        <h2 id="favorite">好きなもの</h2>
-        <ul>
-            <li>サッカー</li>
-            <li>ゲーム</li>
-            <li>カジノ</li>
-        </ul>
+        <h2 id=" favorite">好きなもの</h2>
+        <div id="recommend"></div>
 
         <h2>好きな食べ物ベスト3</h2>
         <ol>
@@ -102,11 +98,14 @@
         <h2 id="ask">質問コーナー</h2>
         <p>名前を入れて、ボタンを押してください。</p>
         <input type="text" id="guest-name">
-        <button onclick="greet()">あいさつする</button>
+        <button id="greet-button">あいさつする</button>
         <p>質問を入れて、ボタンを押してください。</p>
-        <input type="text" id="question">
-        <button onclick="answer()">質問する</button>
+        <form id="ask-form">
+            <input type="text" id="question" name="question">
+            <button id="ask-button">質問する</button>
+        </form>
         <p id="reply"></p>
+        <div id="log"></div>
     </main>
 
     <footer>© 2026 ネイマールjr</footer>
