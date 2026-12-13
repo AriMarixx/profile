@@ -24,7 +24,7 @@
 
         <img src="img/ネイマール.jpg" alt="ネイマール">
 
-        <h2 id=" favorite">好きなもの</h2>
+        <h2 id="favorite">好きなもの</h2>
         <div id="recommend"></div>
 
         <h2>好きな食べ物ベスト3</h2>
@@ -99,12 +99,15 @@
         <p>名前を入れて、ボタンを押してください。</p>
         <input type="text" id="guest-name">
         <button id="greet-button">あいさつする</button>
+        <p id="reply"></p>
         <p>質問を入れて、ボタンを押してください。</p>
         <form id="ask-form">
             <input type="text" id="question" name="question">
             <button id="ask-button">質問する</button>
         </form>
-        <p id="reply"></p>
+        <p id="char-count">0文字</p>
+        <p id="sent-count">送った回数：0回</p>
+        <button id="clear-button">会話を消す</button>
         <div id="log"></div>
     </main>
 
