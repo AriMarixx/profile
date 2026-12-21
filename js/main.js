@@ -105,34 +105,39 @@ const favorites = [
     { name: "カジノ", comment: "ポーカーの大会に出るのも好きです。" }
 ];
 
-// カードを入れる親の箱を取り出す
-const recommendBox = document.getElementById("recommend");
+// ① 入力された言葉と、カードを入れる箱を取り出す
+// ② 箱の中身を空にする
+// ③ おすすめの配列から1つずつ取り出す
+// ④ 名前か一言に、打った言葉が含まれていたらカードを作って足す
+function showFavorites() {
+    const word = document.getElementById("filter-word").value;
+    const recommendBox = document.getElementById("recommend");
+    recommendBox.textContent = "";
 
-// 配列から1つずつ取り出す
-for (const item of favorites) {
-    // カードの部品（div）を作る
-    const card = document.createElement("div");
-    // カードに class を付ける
-    card.classList.add("card");
+    for (const item of favorites) {
+        if (item.name.includes(word) || item.comment.includes(word)) {
+            const card = document.createElement("div");
+            card.classList.add("card");
 
-    // 名前の部品（h3）を作って文字を入れる
-    const title = document.createElement("h3");
-    title.textContent = item.name;
+            const title = document.createElement("h3");
+            title.textContent = item.name;
 
-    // 一言の部品（p）を作って文字を入れる
-    const text = document.createElement("p");
-    text.textContent = item.comment;
+            const text = document.createElement("p");
+            text.textContent = item.comment;
 
-    // カードの中に名前と一言を足す
-    card.appendChild(title);
-    card.appendChild(text);
-
-    // 親の箱にカードを足す
-    recommendBox.appendChild(card);
+            card.appendChild(title);
+            card.appendChild(text);
+            recommendBox.appendChild(card);
+        }
+    }
 }
 
-// イベントリスナーの登録（11-1〜11-5）
+// ページを開いたときに最初のカード一覧を表示する
+showFavorites();
+
+// イベントリスナーの登録（11-1〜11-A）
 document.getElementById("ask-form").addEventListener("submit", send);
 document.getElementById("greet-button").addEventListener("click", greet);
 document.getElementById("question").addEventListener("input", showLength);
 document.getElementById("clear-button").addEventListener("click", clearLog);
+document.getElementById("filter-word").addEventListener("input", showFavorites);
